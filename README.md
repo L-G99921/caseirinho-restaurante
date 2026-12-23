@@ -21,7 +21,7 @@ Abra http://localhost:5507.
 Para pôr foto em um prato, salve em `img/cardapio/` e adicione `img: 'arquivo.jpg'` ao item em `js/cardapio.js`.
 
 ## De onde vieram os dados
-Instagram @caseirinho.restaurantepb, consultado em 23/12/2026.
-- Encomendas, sobremesas e combos: post de 30/11/2026.
-- Strogonoff de camarão (R$ 180) e "serve 8": post de 22/12/2026.
-- Quentinha, entrega grátis e formas de pagamento: post de 27/05/2026.
+Instagram @caseirinho.restaurantepb, consultado em 23/12/2026, com preços, porções e entrega confirmados pela cliente na mesma data.
+- Os preços valem o ano todo.
+- Todo prato de 1 kg serve 8 pessoas.
+- Entrega grátis só no Jardim Planalto. Nos outros bairros, taxa a combinar.
