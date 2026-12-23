@@ -65,7 +65,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .btn-block { width: 100%; }
 .btn-lg { min-height: 54px; font-size: 16px; }
 .btn[disabled] { opacity: .5; cursor: not-allowed; }
-.btn .price-tag { margin-left: auto; font-variant-numeric: tabular-nums; }
+.btn .price-tag { margin-left: auto; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .icon-btn { display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; border: 0; background: transparent; }
 .icon-btn:hover { background: var(--surface-2); }
 
@@ -92,6 +92,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .hero-lead { margin-top: 18px; font-size: 18px; color: var(--text-subtle); max-width: 34rem; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
 .combo-card { padding: 28px; border-radius: var(--radius-lg); background: var(--vermelho); color: #fff; }
+.combo-foto { width: calc(100% + 56px); max-width: none; margin: -28px -28px 22px; aspect-ratio: 2 / 1; object-fit: cover; border-radius: var(--radius-lg) var(--radius-lg) 0 0; }
 .combo-card h2 { font-size: 30px; }
 .combo-card > p { margin-top: 4px; color: #ffe3dc; }
 .combo-card ul { margin-top: 18px; display: grid; gap: 10px; }
@@ -130,7 +131,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .dish-desc { margin-top: 6px; font-size: 15px; color: var(--text-subtle); }
 .dish-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: auto; padding-top: 12px; }
 .dish-price { font-weight: 700; font-size: 16px; }
-.dish-img { position: relative; }
+.dish-img { position: relative; align-self: start; }
 .dish-img img { width: 132px; height: 132px; object-fit: cover; border-radius: 10px; }
 .dish-add { position: absolute; right: 6px; bottom: 6px; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--surface); box-shadow: var(--shadow); color: var(--vermelho); font-size: 22px; line-height: 1; font-weight: 500; }
 .in-cart { font-size: 13px; font-weight: 600; color: var(--folha); }
@@ -227,6 +228,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .pay:has(input:checked) { border-color: var(--text); box-shadow: inset 0 0 0 1px var(--text); }
 .pay input { width: 18px; height: 18px; margin: 0; accent-color: var(--vermelho); }
 .pay small { display: block; font-size: 12px; color: var(--text-subtle); }
+.cart-foot { padding-bottom: calc(20px + env(safe-area-inset-bottom, 0px)) !important; }
 .cart-foot { padding: 16px 20px 20px; border-top: 1px solid var(--border); background: var(--surface); }
 .sum { display: grid; gap: 6px; margin-bottom: 14px; font-size: 15px; }
 .sum div { display: flex; justify-content: space-between; }
@@ -275,6 +277,11 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .hero-actions .btn { flex: 1 1 100%; }
   .dish { grid-template-columns: 1fr 104px; padding: 14px; }
   .combo-card { padding: 20px; }
+  .combo-foto { width: calc(100% + 40px); margin: -20px -20px 18px; }
+  .field input, .field select, .search input, .dm-body textarea { font-size: 16px; } /* evita o zoom automático do iPhone */
+  .cart-item .stepper button { width: 44px; height: 44px; }
+  .link-btn { min-height: 44px; }
+  .cat-tabs a { padding-block: 11px; }
   .dish-img img { width: 104px; height: 104px; }
   .section { padding-block: 64px; }
   .dish-modal { left: 0; right: 0; top: auto; bottom: 0; width: 100%; max-height: 92vh; border-radius: var(--radius-lg) var(--radius-lg) 0 0; transform: translateY(100%); opacity: 1; }
@@ -283,4 +290,16 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .mobile-cart[hidden] { display: none !important; }
   body.has-cart .site-footer { padding-bottom: 96px; }
   .toast { bottom: 84px; }
+}
+@media (max-width: 400px) {
+  .dm-foot { padding-inline: 16px; gap: 8px; }
+  .dm-foot .btn { padding-inline: 14px; }
+  .stepper button { width: 40px; }
+}
+@media (max-width: 350px) {
+  .logo-chapeu { height: 34px; }
+  .logo-nome { height: 22px; }
+  .dm-foot { padding-inline: 12px; }
+  .dm-foot .btn { padding-inline: 10px; font-size: 14px; }
+  .dm-foot .stepper span { min-width: 20px; }
 }
